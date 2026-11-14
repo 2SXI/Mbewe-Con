@@ -114,9 +114,9 @@
   .mm-actions .btn{justify-content:center;padding:14px 20px;font-size:1rem}
   .mm-actions .btn-outline{border-color:rgba(255,255,255,.35);color:#fff}
   .mm-actions .btn-outline:hover{background:#fff;color:var(--navy)}
-  @media(max-width:1279px){.call-us{display:none}}
-  @media(max-width:1180px){nav.links a{padding:9px 11px;font-size:.86rem}.nav-right{gap:12px}}
-  @media(max-width:1060px){nav.links,.nav-cta{display:none}.burger{display:flex}}
+  @media(max-width:1399px){.call-us{display:none}.brand-word small{display:none}}
+  @media(max-width:1320px){nav.links a{padding:9px 12px;font-size:.88rem}}
+  @media(max-width:1180px){nav.links,.nav-cta{display:none}.burger{display:flex}}
   @media(max-width:420px){.brand-word{font-size:1.15rem}.brand img{height:40px}}
 
   /* HERO */
