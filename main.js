@@ -49,10 +49,10 @@ const PROJECTS = [
   const $ = (s,r=document)=>r.querySelector(s)||NOOP, $$=(s,r=document)=>[...r.querySelectorAll(s)]; /* missing elements resolve to a harmless stub so one script serves every page */
 
   /* header, progress, back-to-top */
-  const header=$('#header'), prog=$('#progress'), topBtn=$('#topBtn');
+  const tbar=$('.topbar'), header=$('#header'), prog=$('#progress'), topBtn=$('#topBtn');
   function onScroll(){
     const y=window.scrollY, h=document.documentElement.scrollHeight-innerHeight;
-    header.classList.toggle('scrolled',y>8);
+    header.classList.toggle('scrolled',y>(tbar.offsetHeight||0)+4);
     prog.style.width=(h>0?y/h*100:0)+'%';
     topBtn.classList.toggle('show',y>700);
   }
@@ -65,6 +65,7 @@ const PROJECTS = [
   function setMenu(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''}
   matchMedia('(min-width:1061px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
   burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+  $('#mmClose').addEventListener('click',()=>{setMenu(false);burger.focus()});$('#mmBackdrop').addEventListener('click',()=>setMenu(false));
   $$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 
   /* reveal */
