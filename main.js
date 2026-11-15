@@ -63,7 +63,7 @@ const PROJECTS = [
   /* mobile menu */
   const burger=$('#burger'), menu=$('#mobileMenu');
   function setMenu(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''}
-  matchMedia('(min-width:1181px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+  matchMedia('(min-width:1061px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
   burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
   $('#mmClose').addEventListener('click',()=>{setMenu(false);burger.focus()});$('#mmBackdrop').addEventListener('click',()=>setMenu(false));
   $$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
