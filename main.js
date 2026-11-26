@@ -137,6 +137,7 @@ const PROJECTS = [
   $('#dvClose').onclick=closeDv;dv.addEventListener('click',e=>{if(e.target===dv)closeDv()});
 
   /* testimonials */
+  if($('#track')){
   const track=$('#track'), cards=$$('.t-card',track), dots=$('#dots');
   dots.innerHTML=cards.map((_,i)=>`<button aria-label="Testimonial ${i+1}" data-i="${i}"></button>`).join('');
   const dotEls=$$('button',dots);
@@ -147,6 +148,7 @@ const PROJECTS = [
   track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(activeIdx()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(activeIdx()-1)}});
   $('#tPrev').onclick=()=>go(activeIdx()-1);$('#tNext').onclick=()=>go(activeIdx()+1);
   dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+  }
 
   /* FAQ */
   $$('.faq-item').forEach(it=>{
